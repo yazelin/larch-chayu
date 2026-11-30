@@ -2805,7 +2805,7 @@ async function renderMingApp(id, root) {
 }
 
 const MING_WEBSITE_URL = 'https://yazelin.github.io/larch-chayu/';
-const MING_WEBSITE_NAME = '夜後明月．晨前朝霞．慕詩客';
+const MING_WEBSITE_NAME = '我和三個 AI 的試戀期，倒數 30 天？！';   // 作者 2026-11-30 主副標交換
 
 function renderMingWebsite(root) {
   root.classList.add('ming-website');
