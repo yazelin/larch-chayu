@@ -3,6 +3,18 @@ import { deserializeSong } from './modules/studio_web/composer_model.mjs';
 import { STUDIO_PUZZLE_CGS } from './modules/studio_web/studio_puzzle_cgs.mjs';
 import { CLIP_ART } from './clip_art.mjs';
 
+// 唱片架與詩內建的歌直接用公開站遊戲裡的音檔（同一個網站），路徑寫在遊戲的曲目表裡。
+const ALBUM_DATA = new URL('../game/web/true_end/studio_web/studio_album_data.mjs', import.meta.url);
+async function albumSource(id) {
+  try {
+    const { ALBUM_TRACKS, HEADPHONE_TRACKS } = await import(ALBUM_DATA.href);
+    const track = [...ALBUM_TRACKS, ...HEADPHONE_TRACKS].find(item => item.id === id);
+    return track ? new URL(track.mp3, ALBUM_DATA).href : null;
+  } catch {
+    return null;
+  }
+}
+
 const params = new URLSearchParams(location.search);
 const id = params.get('id') || '';
 const local = params.get('api') || '';
@@ -97,7 +109,8 @@ async function load() {
       return { ...slide, src: { kind: 'work', id: key } };
     });
     const music = clip.music.kind === 'work' ? { ...clip.music, id: 'audio' } : clip.music;
-    const audio = music.kind === 'work' ? assetUrl(clip.music.url) : deserializeSong(clip.composer);
+    const audio = music.kind === 'work' ? assetUrl(clip.music.url)
+      : music.kind === 'album' ? await albumSource(music.id) : deserializeSong(clip.composer);
 
     player = createClipPlayer({ canvas, resolveImage: ({ kind, id }) => kind === 'work' ? images.get(id)
       : kind === 'cg' ? cgs.get(id) : CLIP_ART[id] });

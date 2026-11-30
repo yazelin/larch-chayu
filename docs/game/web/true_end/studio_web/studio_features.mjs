@@ -1863,14 +1863,14 @@ async function renderAlbum(root) {
 // 唱片架（5）＝劇情裡聽過的歌（作者 2026-11-21）。解鎖看常駐介面記的 hudSeen（Larch 變數；測試可從網址帶 hudSeen=s0,s4），
 // 沒有 hudSeen（網站版）時看第幾天；生日歌看第六章 CG 6-19 的鍵或第 20 天之後；最後一格只有夥伴結局那張卡（album_player）打開過才解鎖。
 // 解鎖過的記在 albumSeen（Larch 版是跨週目的 studioMisc），重玩也還在。網址 unlock=all 全開、不寫回。
-async function albumUnlocks() {
+async function albumUnlocks(record = true) {
   let saved = [], final = false;
   try { const value = await StudioDB.get('albumSeen'); if (Array.isArray(value)) saved = value; } catch (error) { /* 當成沒有 */ }
   try { final = await StudioDB.get('albumFinal') === true; } catch (error) { /* 當成沒有 */ }
   const all = query.get('unlock') === 'all';
   const hudSeen = larchVariables.hudSeen !== undefined ? larchVariables.hudSeen : (query.has('hudSeen') ? query.get('hudSeen') : undefined);
   const ids = unlockedIds({ all: all, hudSeen: hudSeen, day: game.day, final: final, saved: saved });
-  if (!all) {
+  if (!all && record) {
     const added = [...ids].filter(function (id) { return !saved.includes(id); });
     if (added.length) { try { await StudioDB.set('albumSeen', saved.concat(added)); } catch (error) { /* 存不下下次再算 */ } }
   }
@@ -2702,6 +2702,12 @@ async function renderClipEditor(root) {
     import('./clip_editor.mjs'), import('./composer_store.mjs'), savedWorks('image'), savedWorks('drawing'),
     unlockedPuzzleCGs(), savedWorks('song')
   ]);
+  const albumIds = await albumUnlocks(false).catch(() => new Set());   // 只讀：解鎖紀錄由唱片架記
+  // 詩內建的歌（耳機）一直都在；唱片架的劇情曲只放已經解鎖的。音檔路徑從 studio_web/ 算起。
+  const albumTracks = [
+    ...HEADPHONE_TRACKS.map(track => ({ ...track, group: '詩寫的歌' })),
+    ...ALBUM_TRACKS.filter(track => albumIds.has(track.id)).map(track => ({ ...track, group: '唱片架' }))
+  ].map(track => ({ id: track.id, title: track.title, group: track.group, url: new URL(track.mp3, import.meta.url).href }));
   const composer = createComposerStore(StudioDB);
   const composerSlots = await Promise.all([1, 2, 3].map(async slot => {
     const song = await composer.load(slot);
@@ -2729,6 +2735,7 @@ async function renderClipEditor(root) {
     songs: songs.filter(work => work.kind === 'song').map(work => ({
       id: work.workId || work.id, title: work.title || '詩的歌', url: source(work)
     })).filter(song => song.id && song.url),
+    albumTracks,
     composerSlots,
     remoteSource: (kind, id) => (kind === 'song' ? /^song-[\w-]{1,120}$/ : /^(img|draw)-[\w-]{1,120}$/).test(id)
       ? apiBase() + '/work?id=' + encodeURIComponent(id) + '&player=' + encodeURIComponent(player) : '',

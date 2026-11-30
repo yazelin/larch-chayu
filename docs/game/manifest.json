@@ -2,14 +2,14 @@
   "version": 1,
   "pagesBase": "https://yazelin.github.io/larch-chayu/game/",
   "totalFiles": 996,
-  "totalBytes": 96490042,
+  "totalBytes": 96491768,
   "bytesByCategory": {
     "bgm": 25662250,
     "cg": 3081222,
     "img": 203466,
     "minigames": 11052296,
     "mv": 15206418,
-    "web": 41284390
+    "web": 41286116
   },
   "largestFile": {
     "file": "mv/media/boring_v2.mp3",
@@ -4875,15 +4875,15 @@
     {
       "file": "web/true_end/studio_web/clip_editor.mjs",
       "category": "web",
-      "bytes": 36765,
-      "sha256": "1e53845ea1302d2f6bd97a7ec47503c7b474913b39585f615ded943e698f8aaa",
+      "bytes": 37616,
+      "sha256": "c843ac09e1d55aa02ed493fa3bee777c9c44dfe9c6fedb403cfc8fcaa8667aa1",
       "source": "真結局/studio_web/clip_editor.mjs"
     },
     {
       "file": "web/true_end/studio_web/clip_format.mjs",
       "category": "web",
-      "bytes": 3576,
-      "sha256": "4227002c5b1b7d1b89f59dce8f8e6c460aa9535e8b5bcf40b72fcfac2c3a456f",
+      "bytes": 3835,
+      "sha256": "be4487cc4e63a0622c5a354e16e985fed0dc9d63df925785f0fee32a17a92392",
       "source": "真結局/studio_web/clip_format.mjs"
     },
     {
@@ -6569,8 +6569,8 @@
     {
       "file": "web/true_end/studio_web/studio_features.mjs",
       "category": "web",
-      "bytes": 211965,
-      "sha256": "1b27a142ace1223098567372e674568f92f53fbc26faaf89531c86ada82a20a4",
+      "bytes": 212581,
+      "sha256": "c0ccdf17865971dba140ff175276101356c241945523f837d1a645cc11e68ae5",
       "source": "真結局/studio_web/studio_features.mjs"
     },
     {

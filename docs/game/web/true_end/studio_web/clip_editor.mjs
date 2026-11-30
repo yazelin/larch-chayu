@@ -35,7 +35,7 @@ function readClip(raw) {
   }
 }
 
-export function mountClipEditor(host, { storage, collections, songs, composerSlots, remoteSource, keepWorks, shareClip, embedded, onSound }) {
+export function mountClipEditor(host, { storage, collections, songs, albumTracks = [], composerSlots, remoteSource, keepWorks, shareClip, embedded, onSound }) {
   const node = (tag, className, text) => {
     const item = document.createElement(tag);
     if (className) item.className = className;
@@ -52,6 +52,7 @@ export function mountClipEditor(host, { storage, collections, songs, composerSlo
 
   const assets = new Map(collections.flatMap(([, items]) => items.map(item => [keyOf(item.ref), item])));
   const tracks = new Map(songs.map(song => ['work:' + song.id, song]));
+  for (const track of albumTracks) tracks.set('album:' + track.id, track);
   for (const { slot, song, title } of composerSlots) {
     if (song) tracks.set('composer:' + slot, { title, song });
   }
@@ -466,7 +467,7 @@ export function mountClipEditor(host, { storage, collections, songs, composerSlo
   }
 
   function selectMusic(kind, id) {
-    const reference = kind === 'work' ? { id } : kind === 'composer' ? { slot: id } : {};
+    const reference = kind === 'work' || kind === 'album' ? { id } : kind === 'composer' ? { slot: id } : {};
     replace(draft => { draft.music = { kind, ...reference, start: draft.music.start }; },
       kind === 'none' ? null : { kind: 'music' });
   }
@@ -477,8 +478,18 @@ export function mountClipEditor(host, { storage, collections, songs, composerSlo
     if (activeCategory === collections.length) {
       const noMusic = button('無配樂', 'clear', () => selectMusic('none'));
       noMusic.setAttribute('aria-pressed', clip.music.kind === 'none');
-      assetList.append(noMusic, node('h3', '', '詩的歌'));
-      if (!songs.length) assetList.append(node('p', 'ce-empty', '還沒有歌。'));
+      assetList.append(noMusic);
+      const groups = [...new Set(albumTracks.map(track => track.group))];
+      for (const group of groups) {
+        assetList.append(node('h3', '', group));
+        for (const track of albumTracks.filter(item => item.group === group)) {
+          const item = button(track.title, 'music', () => selectMusic('album', track.id));
+          item.setAttribute('aria-pressed', clip.music.kind === 'album' && clip.music.id === track.id);
+          assetList.append(item);
+        }
+      }
+      assetList.append(node('h3', '', '妳請詩做的歌'));
+      if (!songs.length) assetList.append(node('p', 'ce-empty', '還沒有歌。到詩那邊「請詩做歌」，做好會出現在這裡。'));
       for (const song of songs) {
         const item = button(song.title, 'music', () => selectMusic('work', song.id));
         item.setAttribute('aria-pressed', clip.music.kind === 'work' && clip.music.id === song.id);
@@ -823,7 +834,7 @@ export function mountClipEditor(host, { storage, collections, songs, composerSlo
     if (categoryIsMusic) {
       // Update selection in place so the keyboard stays on the chosen song.
       const buttons = [...assetList.querySelectorAll('button')];
-      const keys = ['none:', ...songs.map(song => 'work:' + song.id), ...composerSlots.map(({ slot }) => 'composer:' + slot)];
+      const keys = ['none:', ...[...new Set(albumTracks.map(track => track.group))].flatMap(group => albumTracks.filter(track => track.group === group).map(track => 'album:' + track.id)), ...songs.map(song => 'work:' + song.id), ...composerSlots.map(({ slot }) => 'composer:' + slot)];
       const key = clip.music.kind + ':' + (clip.music.id ?? clip.music.slot ?? '');
       buttons.forEach((item, index) => item.setAttribute('aria-pressed', keys[index] === key));
     }

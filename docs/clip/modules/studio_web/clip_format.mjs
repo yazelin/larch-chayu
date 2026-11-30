@@ -45,6 +45,8 @@ export function normalize(value) {
   const workId = idOf(source.music?.id);
   let music = { kind: 'none', start: 0 };
   if (source.music?.kind === 'work' && workId) music = { kind: 'work', id: workId, start };
+  // 唱片架的劇情曲與詩內建的歌：id 照 studio_album_data.mjs，能不能用由編輯器與分享伺服器的清單決定。
+  if (source.music?.kind === 'album' && /^[a-z0-9-]{1,40}$/.test(workId)) music = { kind: 'album', id: workId, start };
   if (source.music?.kind === 'composer' && CLIP_SLOTS.includes(source.music.slot)) {
     music = { kind: 'composer', slot: source.music.slot, start };
   }
