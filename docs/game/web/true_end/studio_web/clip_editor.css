@@ -182,7 +182,7 @@
   text-overflow: ellipsis;
   white-space: nowrap;
   text-align: left;
-  padding: 3px 11px 3px 4px;
+  padding: 3px 11px 3px 13px;
   background: var(--ce-fill);
   border-color: var(--ce-border);
   cursor: grab;
@@ -192,6 +192,7 @@
 .ce-clip-duration { margin-left: 5px; color: #47587d; }
 .ce-app .ce-clip .sp-ic { display: inline-block; vertical-align: middle; margin-right: 4px; }
 .ce-trim { position: absolute; inset: 0 0 0 auto; width: 11px; border-left: 1px solid #59629049; background: #585e721a; cursor: ew-resize; }
+.ce-trim-start { inset: 0 auto 0 0; border-left: 0; border-right: 1px solid #59629049; }
 .ce-status { min-height: 25px; padding: 4px 12px; color: #41466a; background: #f1f0f8; }
 .ce-dialog {
   width: min(390px, calc(100% - 24px));
@@ -203,6 +204,10 @@
 }
 .ce-dialog[open] { display: grid; gap: 8px; }
 .ce-dialog::backdrop { background: #21234380; }
+.ce-dialog:has(.ce-help-list) { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; }
+.ce-dialog h4 { margin: 6px 0 0; color: #41466a; }
+.ce-help-list { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; line-height: 1.55; }
+.ce-dialog > .ce-button:last-child { justify-self: end; }
 .ce-dialog-actions { display: flex; justify-content: flex-end; gap: 8px; }
 .ce-app .ce-slot { justify-content: flex-start; text-align: left; }
 

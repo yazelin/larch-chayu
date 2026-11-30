@@ -151,8 +151,24 @@ export function createClipPlayer({ canvas, resolveImage, width = 960, height,
     drawFrame(position);
     emit('timeupdate', position);
   }
+  // 淡入淡出各最多 2 秒、不超過配樂長度的一半；結束點之後靜音（編曲室的曲子沒辦法在時間點停，靠音量收掉）。
+  const FADE = 2;
+  function shapeVolume({ from, start, end, fadeIn, fadeOut, at }) {
+    const gain = output.gain, span = Math.min(FADE, (end - start) / 2);
+    const level = time => Math.max(0, Math.min(1, fadeIn ? (time - start) / span : 1, fadeOut ? (end - time) / span : 1));
+    gain.cancelScheduledValues(0);
+    gain.setValueAtTime(level(from), at(from));
+    if (fadeIn && from < start + span) gain.linearRampToValueAtTime(level(start + span), at(start + span));
+    if (fadeOut) {
+      const fall = Math.max(from, end - span);
+      gain.setValueAtTime(level(fall), at(fall));
+      gain.linearRampToValueAtTime(0, at(end));
+    }
+    gain.setValueAtTime(0, at(end));
+  }
   function cancelAudio() {
     engine?.stop();
+    output?.gain.cancelScheduledValues(0);
     if (source) {
       source.stop();
       source.disconnect();
@@ -225,16 +241,24 @@ export function createClipPlayer({ canvas, resolveImage, width = 960, height,
     if (request !== generation) return;
     audioClock = prepared;
     const videoStart = clock() + (prepared ? .065 : 0);
-    const offset = Math.max(0, position - clip.music.start);
-    const audioStart = videoStart + Math.max(0, clip.music.start - position);
     beginning = videoStart - position;
-    if (buffer && offset < buffer.duration) {
-      source = context.createBufferSource();
-      source.buffer = buffer;
-      source.connect(output);
-      source.start(audioStart, offset);
-    } else if (prepared && typeof music !== 'string') {
-      engine.play(music, { offset, at: audioStart });
+    // 配樂只在片中 start～end 秒出聲，從歌的第 from 秒放起；舊分享沒有這些欄位就照舊（放到片尾、片尾淡出）。
+    const { start: musicStart = 0, from = 0, fadeIn = false, fadeOut = true } = clip.music;
+    const musicEnd = Math.min(duration, clip.music.end ?? duration);
+    const offset = from + Math.max(0, position - musicStart);
+    const audioStart = videoStart + Math.max(0, musicStart - position);
+    const at = time => videoStart + time - position;
+    if (prepared && position < musicEnd) {
+      shapeVolume({ from: Math.max(position, musicStart), start: musicStart, end: musicEnd, fadeIn, fadeOut, at });
+      if (buffer && offset < buffer.duration) {
+        source = context.createBufferSource();
+        source.buffer = buffer;
+        source.connect(output);
+        source.start(audioStart, offset);
+        source.stop(at(musicEnd) + .02);
+      } else if (typeof music !== 'string') {
+        engine.play(music, { offset, at: audioStart });
+      }
     }
     pending = false;
     playing = true;

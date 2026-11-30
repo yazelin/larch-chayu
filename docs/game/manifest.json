@@ -2,14 +2,14 @@
   "version": 1,
   "pagesBase": "https://yazelin.github.io/larch-chayu/game/",
   "totalFiles": 996,
-  "totalBytes": 96491768,
+  "totalBytes": 96498631,
   "bytesByCategory": {
     "bgm": 25662250,
     "cg": 3081222,
     "img": 203466,
     "minigames": 11052296,
     "mv": 15206418,
-    "web": 41286116
+    "web": 41292979
   },
   "largestFile": {
     "file": "mv/media/boring_v2.mp3",
@@ -4868,29 +4868,29 @@
     {
       "file": "web/true_end/studio_web/clip_editor.css",
       "category": "web",
-      "bytes": 13757,
-      "sha256": "1087da350d1a1ee4ae9ee943704c655d9b06017a42714345ba08f4c8b50fb23e",
+      "bytes": 14169,
+      "sha256": "dd815c8cea6cba4c85914effe65182a2c67c7b4e884cb805c34d7b6b4c32f5e6",
       "source": "真結局/studio_web/clip_editor.css"
     },
     {
       "file": "web/true_end/studio_web/clip_editor.mjs",
       "category": "web",
-      "bytes": 37616,
-      "sha256": "c843ac09e1d55aa02ed493fa3bee777c9c44dfe9c6fedb403cfc8fcaa8667aa1",
+      "bytes": 41424,
+      "sha256": "52318956ce0a4af012e0754881e290777811e05d452a15a26ea06c54325f62a1",
       "source": "真結局/studio_web/clip_editor.mjs"
     },
     {
       "file": "web/true_end/studio_web/clip_format.mjs",
       "category": "web",
-      "bytes": 3835,
-      "sha256": "be4487cc4e63a0622c5a354e16e985fed0dc9d63df925785f0fee32a17a92392",
+      "bytes": 4787,
+      "sha256": "4c217564f2af5ce966c1492265648102492309967b4cb857f3a4d0bfe73fa2f5",
       "source": "真結局/studio_web/clip_format.mjs"
     },
     {
       "file": "web/true_end/studio_web/clip_player.mjs",
       "category": "web",
-      "bytes": 10420,
-      "sha256": "7cc6fcb67996ef219ce50d82ebd0a51abfef137d8d31fed6ebe58da95de6cda1",
+      "bytes": 11877,
+      "sha256": "efddb346bcfd811843597cf9ec0ce2eab4a9f20a129416cc945572230eae6073",
       "source": "真結局/studio_web/clip_player.mjs"
     },
     {
@@ -6569,8 +6569,8 @@
     {
       "file": "web/true_end/studio_web/studio_features.mjs",
       "category": "web",
-      "bytes": 212581,
-      "sha256": "c0ccdf17865971dba140ff175276101356c241945523f837d1a645cc11e68ae5",
+      "bytes": 212815,
+      "sha256": "04d3eb2367e80b0177c63d707c026ff95a2de06070ee525de5b2a6556ea03854",
       "source": "真結局/studio_web/studio_features.mjs"
     },
     {

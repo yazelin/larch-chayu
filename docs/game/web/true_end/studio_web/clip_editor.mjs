@@ -99,7 +99,8 @@ export function mountClipEditor(host, { storage, collections, songs, albumTracks
   status.setAttribute('role', 'status');
   const speak = (cue, values) => { status.textContent = '明：' + group1Line('ming', cue, values); };
   const share = button('分享', 'send', openShare, 'ce-primary');
-  actions.append(titleLabel, fresh, undo, redo, clear, load, save, share);
+  const help = button('說明', 'story', openHelp, 'ce-icon');
+  actions.append(titleLabel, fresh, undo, redo, clear, load, save, help, share);
 
   const nav = node('nav', 'ce-tabs');
   nav.setAttribute('aria-label', '切換剪輯面板');
@@ -240,6 +241,34 @@ export function mountClipEditor(host, { storage, collections, songs, albumTracks
   function showDialog(heading, children) {
     dialog.replaceChildren(node('h3', '', heading), ...children);
     if (!dialog.open) dialog.showModal();
+  }
+
+  // 剪輯台說明（作者 2026-11-30）：怎麼做、上限、分享，數字照 CLIP_LIMITS
+  function openHelp() {
+    const section = (title, lines) => {
+      const list = node('ul', 'ce-help-list');
+      for (const line of lines) list.append(node('li', '', line));
+      return [node('h4', '', title), list];
+    };
+    showDialog('剪輯台說明', [
+      ...section('怎麼做', [
+        '從左邊素材庫點圖片或拖到時間軸，就會排進去。素材有晨的畫、妳畫的、看過的 CG。',
+        '點時間軸上的片段，可以改秒數、運鏡、轉場；片段左右兩邊可以拖，改開頭和結尾。',
+        '「加字幕」放一句字幕，可以設從第幾秒到第幾秒、放在上方、中央或下方。',
+        '「歌」分頁選配樂：詩寫的歌、唱片架解鎖的歌、妳請詩做的歌、編曲室的曲子。配樂可以設片中從第幾秒到第幾秒、歌從第幾秒開始放，淡入淡出各自選要不要。'
+      ]),
+      ...section('上限', [
+        '整部片最長 ' + CLIP_LIMITS.seconds / 60 + ' 分鐘，片長是所有圖片秒數加起來。每張圖至少 1 秒。',
+        '圖片最多 ' + CLIP_LIMITS.slides + ' 張，字幕最多 ' + CLIP_LIMITS.captions + ' 條、每條 ' + CLIP_LIMITS.text + ' 字，配樂 1 首。',
+        '存檔有 ' + CLIP_SLOTS.length + ' 格。'
+      ]),
+      ...section('分享', [
+        '「分享」會先存檔，再給妳一個網址。拿到網址的人都能看，也能下載成影片。',
+        '每天可以分享 10 次。分享網址超過 90 天沒人打開就會失效。',
+        '字幕裡的網址和 email 會被遮掉。'
+      ]),
+      button('關閉', 'close', () => dialog.close())
+    ]);
   }
 
   function confirm(heading, question, action) {
@@ -468,7 +497,10 @@ export function mountClipEditor(host, { storage, collections, songs, albumTracks
 
   function selectMusic(kind, id) {
     const reference = kind === 'work' || kind === 'album' ? { id } : kind === 'composer' ? { slot: id } : {};
-    replace(draft => { draft.music = { kind, ...reference, start: draft.music.start }; },
+    replace(draft => {
+      const { start = 0, end = null, fadeIn = false, fadeOut = true } = draft.music;
+      draft.music = { kind, ...reference, start, end, from: 0, fadeIn, fadeOut };
+    },
       kind === 'none' ? null : { kind: 'music' });
   }
 
@@ -603,7 +635,7 @@ export function mountClipEditor(host, { storage, collections, songs, albumTracks
     view.append(header);
     const commands = node('div', 'ce-inspector-actions');
     if (kind === 'slides') {
-      const max = Math.min(10, (3000 - Math.round((player.duration - item.dur) * 10)) / 10);
+      const max = (3000 - Math.round((player.duration - item.dur) * 10)) / 10;   // 每張不設上限，只受片長 5 分鐘限制
       view.append(number('停留秒數', item.dur, 1, max, value => update('dur', value)),
         selectField('運鏡', CLIP_CAMERAS, cameras, item.cam, value => update('cam', value)),
         selectField('轉場', CLIP_TRANSITIONS, transitions, item.trans, value => update('trans', value)));
@@ -623,7 +655,12 @@ export function mountClipEditor(host, { storage, collections, songs, albumTracks
         number('開始秒數', item.start, 0, item.end - .1, value => update('start', value)),
         number('結束秒數', item.end, item.start + .1, player.duration, value => update('end', value)));
     } else {
-      view.append(number('配樂起點', item.start, 0, player.duration, value => update('start', value)));
+      const end = item.end ?? player.duration;
+      view.append(number('開始秒數', item.start, 0, Math.max(0, end - .1), value => update('start', value)),
+        number('結束秒數', end, item.start + .1, player.duration, value => update('end', value)),
+        number('歌從第幾秒放', item.from ?? 0, 0, CLIP_LIMITS.songSeconds, value => update('from', value)),
+        selectField('淡入', ['off', 'on'], ['不要', '要'], item.fadeIn ? 'on' : 'off', value => update('fadeIn', value === 'on')),
+        selectField('淡出', ['off', 'on'], ['不要', '要'], item.fadeOut === false ? 'off' : 'on', value => update('fadeOut', value === 'on')));
     }
     commands.append(button('移除' + labels[kind], 'trash', () => {
       if (kind === 'music') selectMusic('none');
@@ -731,25 +768,42 @@ export function mountClipEditor(host, { storage, collections, songs, albumTracks
     item.setAttribute('aria-label', labels[kind] + '，' + name + '，' + timecode(start));
     if (kind === 'slides') item.append(node('small', 'ce-clip-duration', clip.slides[index].dur + ' 秒'));
     const handle = node('span', 'ce-trim');
+    const head = node('span', 'ce-trim ce-trim-start');   // 左邊也能拖：切開頭（作者 2026-11-30）
     handle.setAttribute('aria-hidden', 'true');
-    if (resize) item.append(handle);
+    head.setAttribute('aria-hidden', 'true');
+    if (resize) item.append(head, handle);
     const layout = (from, through) => {
       item.style.left = 'calc(' + from * SECOND + 'px + 2px)';
       item.style.width = 'max(12px, calc(' + (through - from) * SECOND + 'px - 4px))';
     };
     layout(start, end);
     item.addEventListener('pointerdown', event => {
-      const trimming = event.target === handle;
+      const trimming = event.target === handle, heading = event.target === head;
       const origin = laneTime(lane, event.clientX);
       const adjust = (x, commit) => {
         const delta = laneTime(lane, x) - origin;
-        if (trimming) {
-          const max = kind === 'slides' ? Math.min(10, 300 - player.duration + end - start) : player.duration - start;
+        if (heading) {
+          // 圖片：改這張的秒數（後面的往前補）；字幕：改開始、結束不動；配樂：改開始，歌也跟著跳過前段
+          const longest = kind === 'slides' ? 300 - player.duration + end - start : end;
+          const length = clamp(end - start - delta, kind === 'slides' ? 1 : .1, longest);
+          if (!commit) layout(end - length, end);
+          else replace(draft => {
+            if (kind === 'slides') draft.slides[index].dur = length;
+            else if (kind === 'captions') draft.captions[index].start = end - length;
+            else {
+              const moved = end - length - draft.music.start;
+              draft.music.from = Math.max(0, (draft.music.from ?? 0) + moved);
+              draft.music.start = end - length;
+            }
+          }, { kind, index });
+        } else if (trimming) {
+          const max = kind === 'slides' ? 300 - player.duration + end - start : player.duration - start;
           const duration = clamp(end - start + delta, kind === 'slides' ? 1 : .1, max);
           if (!commit) layout(start, start + duration);
           else replace(draft => {
             if (kind === 'slides') draft.slides[index].dur = duration;
-            else draft.captions[index].end = start + duration;
+            else if (kind === 'captions') draft.captions[index].end = start + duration;
+            else draft.music.end = start + duration;
           }, { kind, index });
         } else if (kind === 'slides') {
           const insert = insertion(laneTime(lane, x));
@@ -757,11 +811,12 @@ export function mountClipEditor(host, { storage, collections, songs, albumTracks
           if (commit) moveSlide(index, to);
           else item.style.transform = 'translateX(' + delta * SECOND + 'px)';
         } else {
-          const span = kind === 'captions' ? end - start : 0;
-          const from = clamp(start + delta, 0, player.duration - span);
-          if (!commit) layout(from, kind === 'music' ? end : from + span);
+          const fixedEnd = kind === 'music' && clip.music.end == null;
+          const span = fixedEnd ? 0 : end - start;
+          const from = clamp(start + delta, 0, player.duration - Math.max(span, .1));
+          if (!commit) layout(from, fixedEnd ? end : from + span);
           else replace(draft => {
-            if (kind === 'music') draft.music.start = from;
+            if (kind === 'music') Object.assign(draft.music, fixedEnd ? { start: from } : { start: from, end: from + span });
             else Object.assign(draft.captions[index], { start: from, end: from + span });
           }, { kind, index });
         }
@@ -785,7 +840,7 @@ export function mountClipEditor(host, { storage, collections, songs, albumTracks
         scrollFrame = requestAnimationFrame(scrollAtEdge);
       }, x => {
         adjust(x, true);
-        if (trimming || kind !== 'slides') showPane('inspector');
+        if (trimming || heading || kind !== 'slides') showPane('inspector');
       }, () => {
         cancelAnimationFrame(scrollFrame);
         layout(start, end);
@@ -815,7 +870,7 @@ export function mountClipEditor(host, { storage, collections, songs, albumTracks
       segment('captions', index, caption.text || '新字幕', caption.start, caption.end, 'story', true);
     });
     if (clip.music.kind !== 'none') segment('music', 0, musicItem(clip.music)?.title || '配樂已無法取得',
-      clip.music.start, total, 'music', false);
+      clip.music.start, Math.min(total, clip.music.end ?? total), 'music', true);
     length.textContent = '片長 ' + timecode(total);
     slider.max = total;
     addCaption.disabled = !clip.slides.length;
