@@ -394,14 +394,20 @@ export function drawGameEndCard(ctx) {
   ctx.fillStyle = glow;
   ctx.fillRect(0, 0, w, h);
 
-  const size = (portrait ? 56 : 94) * u;
+  // 直式拆成兩行（在「，」後面斷行），字放大；橫式維持一行（2026-12-04 作者：直式一行太小、貼邊）
+  const comma = MAIN_TITLE.indexOf('，');
+  const lines = portrait && comma > 0 ? [MAIN_TITLE.slice(0, comma + 1), MAIN_TITLE.slice(comma + 1)] : [MAIN_TITLE];
+  const size = (portrait ? 92 : 94) * u;
   font(ctx, size, 'center', 700);
-  const fitted = size * Math.min(1, w * .88 / ctx.measureText(MAIN_TITLE).width);
+  const widest = Math.max(...lines.map(line => ctx.measureText(line).width));
+  const fitted = size * Math.min(1, w * .84 / widest);
   font(ctx, fitted, 'center', 700);
-  paintWordmark(ctx, MAIN_TITLE, w / 2, h / 2 - 91 * u, fitted, true);
-  label(ctx, GAME_ADDRESS, w * .06, h / 2 - 12 * u, w * .88, 78 * u, (portrait ? 50 : 56) * u,
+  const lineGap = fitted * 1.3;
+  const top = h / 2 - 91 * u - (lines.length - 1) * lineGap;
+  lines.forEach((line, i) => paintWordmark(ctx, line, w / 2, top + i * lineGap, fitted, true));
+  label(ctx, GAME_ADDRESS, w * .06, h / 2 - 12 * u, w * .88, 78 * u, (portrait ? 54 : 56) * u,
     { align: 'center', family: END_SMALL, weight: 600, color: '#55243e', singleLine: true });
-  label(ctx, '在 Larch 免費玩', w * .06, h / 2 + 70 * u, w * .88, 53 * u, 34 * u,
+  label(ctx, '在 Larch 免費玩', w * .06, h / 2 + 70 * u, w * .88, 53 * u, (portrait ? 38 : 34) * u,
     { align: 'center', family: END_SMALL, weight: 600, color: '#754961' });
   ctx.restore();
 }

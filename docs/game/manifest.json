@@ -2,14 +2,14 @@
   "version": 1,
   "pagesBase": "https://yazelin.github.io/larch-chayu/game/",
   "totalFiles": 1010,
-  "totalBytes": 97206801,
+  "totalBytes": 97207289,
   "bytesByCategory": {
     "bgm": 25662250,
     "cg": 3081222,
     "img": 203466,
     "minigames": 11052318,
     "mv": 15206421,
-    "web": 42001124
+    "web": 42001612
   },
   "largestFile": {
     "file": "mv/media/boring_v2.mp3",
@@ -4931,8 +4931,8 @@
     {
       "file": "web/true_end/studio_web/clip_render_v2.mjs",
       "category": "web",
-      "bytes": 88676,
-      "sha256": "6a6268c78cb7fa0bae8f5ae0310c45e0902b048eee698af740841a11b29f2394",
+      "bytes": 89164,
+      "sha256": "0fe756bae664528130e2b54ccb257f04954cc87804a08a27cc9689ecd4679ec5",
       "source": "真結局/studio_web/clip_render_v2.mjs"
     },
     {
