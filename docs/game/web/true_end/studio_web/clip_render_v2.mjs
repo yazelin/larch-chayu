@@ -20,6 +20,7 @@ const PEOPLE = [ROLES.chen, ROLES.ming, ROLES.shi];
 const INK = '#3b2f2c', PLUM = '#6e4f74', PINK = '#a54167';
 const MAIN_TITLE = '我和三個 AI 的試戀期，倒數 30 天？！';
 const SUBTITLE = '夜後明月．晨前朝霞．慕詩客';
+const GAME_ADDRESS = 'yazelin-chayu.larch.games';
 const SOLO_LAYOUT = [[.625, .24, .35, .28], [.06, .59, .88, .25]];
 const FULL_FRAME = [0, 0, 1, 1];
 const soloProfile = layer => layer.variant === 'solo' && CLIP_CAST[layer.role];
@@ -356,6 +357,55 @@ function soloNameplate(ctx, l, { w, h, u, height, local, text, portrait }, profi
   }
 }
 
+function paintWordmark(ctx, text, x, y, size, deepPink, color) {
+  ctx.lineJoin = 'round';
+  ctx.lineWidth = size * .125;
+  ctx.strokeStyle = '#60213e';
+  ctx.strokeText(text, x, y + size * .037);
+  ctx.strokeStyle = '#fff0ef';
+  ctx.lineWidth = size * .068;
+  ctx.strokeText(text, x, y);
+  const paint = ctx.createLinearGradient(0, y - size * .42, 0, y + size * .44);
+  paint.addColorStop(0, '#fff4f3');
+  paint.addColorStop(1, deepPink ? '#e783ad' : '#f2acce');
+  ctx.fillStyle = color || paint;
+  ctx.fillText(text, x, y);
+}
+
+export function prepareGameEndCard(fontUrl) {
+  const sans = S3_FACES.find(([family]) => family === 'Clip Paper Sans');
+  return Promise.all([loadFont(fontUrl), loadFace(...sans)]);
+}
+
+export function drawGameEndCard(ctx) {
+  const { width: w, height: h } = ctx.canvas;
+  const u = Math.min(w, h) / 1080;
+  const portrait = h > w;
+  ctx.save();
+  const paper = ctx.createLinearGradient(0, 0, w, h);
+  paper.addColorStop(0, '#fce8ec');
+  paper.addColorStop(.52, '#fffaf4');
+  paper.addColorStop(1, '#f0e5f1');
+  ctx.fillStyle = paper;
+  ctx.fillRect(0, 0, w, h);
+  const glow = ctx.createRadialGradient(w / 2, h * .43, 0, w / 2, h * .43, w * .58);
+  glow.addColorStop(0, '#ffffff');
+  glow.addColorStop(1, '#ffffff00');
+  ctx.fillStyle = glow;
+  ctx.fillRect(0, 0, w, h);
+
+  const size = (portrait ? 56 : 94) * u;
+  font(ctx, size, 'center', 700);
+  const fitted = size * Math.min(1, w * .88 / ctx.measureText(MAIN_TITLE).width);
+  font(ctx, fitted, 'center', 700);
+  paintWordmark(ctx, MAIN_TITLE, w / 2, h / 2 - 91 * u, fitted, true);
+  label(ctx, GAME_ADDRESS, w * .06, h / 2 - 12 * u, w * .88, 78 * u, (portrait ? 50 : 56) * u,
+    { align: 'center', family: END_SMALL, weight: 600, color: '#55243e', singleLine: true });
+  label(ctx, '在 Larch 免費玩', w * .06, h / 2 + 70 * u, w * .88, 53 * u, 34 * u,
+    { align: 'center', family: END_SMALL, weight: 600, color: '#754961' });
+  ctx.restore();
+}
+
 function officialEndCard(ctx, l, { w, h, u, text, portrait }) {
   const shade = ctx.createLinearGradient(0, 0, 0, h);
   shade.addColorStop(0, '#211228a6');
@@ -389,18 +439,7 @@ function officialEndCard(ctx, l, { w, h, u, text, portrait }) {
       : i === 0 ? -(widths[1] * firstRowScale + gap) / 2 : (widths[0] * firstRowScale + gap) / 2;
     const x = (w + ctx.measureText(visible).width - ctx.measureText(line).width) / 2 + offset;
     const y = h * rows[i];
-    ctx.lineJoin = 'round';
-    ctx.lineWidth = size * .125;
-    ctx.strokeStyle = '#60213e';
-    ctx.strokeText(visible, x, y + size * .037);
-    ctx.strokeStyle = '#fff0ef';
-    ctx.lineWidth = size * .068;
-    ctx.strokeText(visible, x, y);
-    const paint = ctx.createLinearGradient(0, y - size * .42, 0, y + size * .44);
-    paint.addColorStop(0, '#fff4f3');
-    paint.addColorStop(1, i === 1 ? '#e783ad' : '#f2acce');
-    ctx.fillStyle = l.color || paint;
-    ctx.fillText(visible, x, y);
+    paintWordmark(ctx, visible, x, y, size, i === 1, l.color);
   }
 
   if (text === MAIN_TITLE) {

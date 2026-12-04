@@ -1,9 +1,20 @@
 import { CLIP_FPS, clipDuration, normalize } from './clip_format.mjs';
 import { createComposerEngine } from './composer_engine.mjs';
-import { createClipRendererV2 } from './clip_render_v2.mjs';
+import { createClipRendererV2, drawGameEndCard, prepareGameEndCard } from './clip_render_v2.mjs';
+import { lockedClipCG } from './clip_assets.mjs';
 
 const clamp = (value, max) => Math.max(0, Math.min(max, value));
 const lerp = (a, b, t) => a + (b - a) * t;
+const END_CARD_SECONDS = 2.5;
+
+function endsWithLarchTitle(clip, frames) {
+  if (clip.v !== 2) return false;
+  const lastShot = clip.shots.at(-1);
+  if (lockedClipCG(lastShot.src)) return false;
+  const lastStart = frames - lastShot.frames;
+  return clip.layers.some(layer => layer.type === 'title' && layer.link === 'larch' && layer.opacity > 0
+    && layer.end > lastStart && (layer.anchor !== 'shot' || layer.start >= lastStart));
+}
 
 // Match successive waveform windows before overlapping them. Each window
 // keeps its original sample rate, so extending a tail preserves pitch.
@@ -52,11 +63,12 @@ function stretchAudio(context, buffer, track) {
  * The resolver returns an image URL. Music is a URL or a composer song.
  * prepare() loads visual assets. renderAt(frame) draws without advancing the
  * transport, and output is a connectable AudioNode on audioContext.
+ * Only the file recorder enables appendEndCard.
  * V2 is selected explicitly through mode: 'author'.
  */
 export function createClipPlayer({ canvas, resolveImage, width, height, mode = 'player',
   resolveAsset = src => src, fontUrl,
-  audioContext, monitor = true } = {}) {
+  audioContext, monitor = true, appendEndCard = false } = {}) {
   function resize(defaultWidth, defaultHeight) {
     canvas.width = width ?? (height === undefined ? defaultWidth : Math.round(height * defaultWidth / defaultHeight));
     canvas.height = height ?? Math.round(canvas.width * defaultHeight / defaultWidth);
@@ -76,12 +88,18 @@ export function createClipPlayer({ canvas, resolveImage, width, height, mode = '
   let context = audioContext, output, engine, music, source, pending, frame, playing = false;
   let beginning = 0, generation = 0, destroyed = false, audioClock = false;
   let resolveTrack = resolveAsset, renderer, drawRequest = 0, totalFrames = 0, playOptions, startTimer;
+  let contentFrames = 0, hasEndCard = false;
 
   function renderAt(frameNumber) {
     if (!Number.isSafeInteger(frameNumber)) throw new TypeError('畫格必須是整數');
     const index = clamp(frameNumber, Math.max(0, totalFrames - 1));
+    const request = ++drawRequest;
+    if (hasEndCard && index >= contentFrames) {
+      return prepareGameEndCard(fontUrl).then(() => {
+        if (request === drawRequest && !destroyed) drawGameEndCard(ctx);
+      });
+    }
     if (renderer) {
-      const request = ++drawRequest;
       return renderer.renderAt(index, () => request === drawRequest);
     }
     drawFrame(index / CLIP_FPS);
@@ -106,7 +124,7 @@ export function createClipPlayer({ canvas, resolveImage, width, height, mode = '
     entry.loaded = new Promise(resolve => {
       image.onload = () => {
         entry.ready = true;
-        if (!destroyed && !playing && !renderer) drawFrame(position);
+        if (!destroyed && !playing && !renderer) drawFrame(position)?.catch(reportDrawError);
         resolve(true);
       };
       image.onerror = () => resolve(false);
@@ -181,7 +199,8 @@ export function createClipPlayer({ canvas, resolveImage, width, height, mode = '
   }
 
   function drawFrame(seconds) {
-    if (renderer) return renderAt(Math.floor((Number(seconds) || 0) * CLIP_FPS + 1e-8));
+    const frameNumber = Math.floor((Number(seconds) || 0) * CLIP_FPS + 1e-8);
+    if (renderer || (hasEndCard && frameNumber >= contentFrames)) return renderAt(frameNumber);
     const time = clamp(Number(seconds) || 0, duration);
     const { width: w, height: h } = canvas;
     ctx.fillStyle = '#232740';
@@ -301,19 +320,33 @@ export function createClipPlayer({ canvas, resolveImage, width, height, mode = '
     return tracks.get(url);
   }
 
+  function exportTrackTiming({ start, end, fadeIn, fadeOut }, available) {
+    const contentEnd = contentFrames / CLIP_FPS;
+    if (!hasEndCard || end !== contentEnd) return { end, fadeIn, fadeOut };
+    const tailEnd = Math.min(duration, start + available);
+    const length = Math.max(0, tailEnd - start);
+    // Continue into the card when the source has more music. When the source
+    // ends at the cut, ramp down before its last sample.
+    const fall = Math.min(length, Math.max(tailEnd - contentEnd, fadeOut, Math.min(.12, length / 2)));
+    return { end: tailEnd, fadeIn: Math.min(fadeIn, length - fall), fadeOut: fall };
+  }
+
   function scheduleTrack(track, buffer, at, isMain = false) {
-    const start = track.start / CLIP_FPS, end = track.end / CLIP_FPS;
+    const start = track.start / CLIP_FPS;
+    const { end, fadeIn, fadeOut } = exportTrackTiming({ start, end: track.end / CLIP_FPS,
+      fadeIn: track.fadeInMs == null ? track.fadeIn / CLIP_FPS : track.fadeInMs / 1000,
+      fadeOut: track.fadeOut / CLIP_FPS }, (buffer.duration - track.from / CLIP_FPS) / (track.rate ?? 1));
     const from = Math.max(position, start);
     if (from >= end) return;
     const changedRate = track.rate != null && track.rate !== 1;
     const offset = (changedRate ? 0 : track.from / CLIP_FPS) + from - start;
     if (!changedRate && offset >= buffer.duration) return;
     const node = context.createBufferSource();
-    node.buffer = changedRate ? stretchAudio(context, buffer, track) : buffer;
+    node.buffer = changedRate ? stretchAudio(context, buffer,
+      end === track.end / CLIP_FPS ? track : { ...track, end: end * CLIP_FPS }) : buffer;
     const fader = context.createGain();
     node.connect(fader);
-    shapeVolume({ from, start, end, at, fadeIn: track.fadeInMs == null ? track.fadeIn / CLIP_FPS : track.fadeInMs / 1000,
-      fadeOut: track.fadeOut / CLIP_FPS,
+    shapeVolume({ from, start, end, at, fadeIn, fadeOut,
       curve: track.curve, volume: track.gain ?? 1, gain: fader.gain });
     const gains = [fader];
     if (isMain) {
@@ -392,25 +425,29 @@ export function createClipPlayer({ canvas, resolveImage, width, height, mode = '
     beginning = audioBase + videoDelay - position;
     const { start = 0, from = 0, end, fadeIn = false, fadeOut = true } = clip.music;
     const unit = renderer ? CLIP_FPS : 1;
-    const musicStart = start / unit, musicEnd = Math.min(duration, end == null ? duration : end / unit);
+    const musicStart = start / unit, musicEnd = end == null ? contentFrames / CLIP_FPS : end / unit;
     const offset = from / unit + Math.max(0, position - musicStart);
     const audioStart = audioBase + Math.max(0, musicStart - position);
     const at = time => audioBase + time - position;
     const span = Math.min(2, (musicEnd - musicStart) / 2);
     if (prepared && renderer && buffer) scheduleTrack(clip.music, buffer, at, true);
     else if (prepared && hasMusic && position < musicEnd) {
-      shapeVolume({ from: Math.max(position, musicStart), start: musicStart, end: musicEnd, at,
+      const sourceLength = buffer?.duration ?? (hasEndCard ? music.bars.length * music.beats * 60 / music.bpm : 0);
+      const timing = exportTrackTiming({ start: musicStart, end: musicEnd,
         fadeIn: renderer ? (clip.music.fadeInMs == null ? fadeIn / unit : clip.music.fadeInMs / 1000) : (fadeIn ? span : 0),
-        fadeOut: renderer ? fadeOut / unit : (fadeOut ? span : 0),
-        curve: clip.music.curve, volume: clip.music.gain ?? 1 });
-      if (buffer && offset < buffer.duration) {
-        source = context.createBufferSource();
-        source.buffer = buffer;
-        source.connect(output);
-        source.start(audioStart, offset);
-        source.stop(at(musicEnd) + (renderer ? 0 : .02));
-      } else if (typeof music !== 'string') {
-        engine.play(music, { offset, at: audioStart });
+        fadeOut: renderer ? fadeOut / unit : (fadeOut ? span : 0) }, sourceLength - from / unit);
+      if (position < timing.end && timing.end > musicStart) {
+        shapeVolume({ from: Math.max(position, musicStart), start: musicStart, ...timing, at,
+          curve: clip.music.curve, volume: clip.music.gain ?? 1 });
+        if (buffer && offset < buffer.duration) {
+          source = context.createBufferSource();
+          source.buffer = buffer;
+          source.connect(output);
+          source.start(audioStart, offset);
+          source.stop(at(timing.end) + (renderer ? 0 : .02));
+        } else if (typeof music !== 'string') {
+          engine.play(music, { offset, at: audioStart });
+        }
       }
     }
     if (prepared) overlayTracks.forEach((track, index) => scheduleTrack(track, overlayBuffers[index], at));
@@ -444,8 +481,10 @@ export function createClipPlayer({ canvas, resolveImage, width, height, mode = '
       }
       clip = next;
       resolveTrack = trackResolver;
-      duration = clipDuration(clip);
-      totalFrames = Math.round(duration * CLIP_FPS);
+      contentFrames = Math.round(clipDuration(clip) * CLIP_FPS);
+      hasEndCard = appendEndCard && contentFrames > 0 && !endsWithLarchTitle(clip, contentFrames);
+      totalFrames = contentFrames + (hasEndCard ? END_CARD_SECONDS * CLIP_FPS : 0);
+      duration = totalFrames / CLIP_FPS;
       if (clip.v === 2) {
         resize(clip.width, clip.height);
         renderer = createClipRendererV2(canvas, clip, { resolveAsset, fontUrl });
@@ -466,7 +505,12 @@ export function createClipPlayer({ canvas, resolveImage, width, height, mode = '
         if (request === generation) reportDrawError(error);
       });
     },
-    prepare: () => renderer?.prepare() ?? Promise.all(slides.map(item => item.image?.loaded ?? false)),
+    async prepare() {
+      const visuals = renderer?.prepare() ?? Promise.all(slides.map(item => item.image?.loaded ?? false));
+      if (!hasEndCard) return visuals;
+      const [available] = await Promise.all([visuals, prepareGameEndCard(fontUrl)]);
+      return available;
+    },
     renderAt, drawFrame, play, pause, audioBuffer,
     inspectAt(at) {
       if (!renderer || !Number.isSafeInteger(at)) return Promise.resolve([]);

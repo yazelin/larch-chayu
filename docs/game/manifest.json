@@ -1,15 +1,15 @@
 {
   "version": 1,
   "pagesBase": "https://yazelin.github.io/larch-chayu/game/",
-  "totalFiles": 1009,
-  "totalBytes": 97201671,
+  "totalFiles": 1010,
+  "totalBytes": 97206801,
   "bytesByCategory": {
     "bgm": 25662250,
     "cg": 3081222,
     "img": 203466,
     "minigames": 11052318,
     "mv": 15206421,
-    "web": 41995994
+    "web": 42001124
   },
   "largestFile": {
     "file": "mv/media/boring_v2.mp3",
@@ -18,7 +18,7 @@
     "sha256": "d6e99b0176da8186897b6b8a7d37cd99f72a8c677907bcbe9413cac56bcf7059",
     "source": "新版/mv/media/boring_v2.mp3"
   },
-  "webDependencyFiles": 1009,
+  "webDependencyFiles": 1010,
   "cgNameMap": [
     {
       "file": "cg/ch1/ch1_cg_079.webp",
@@ -4882,8 +4882,8 @@
     {
       "file": "web/true_end/studio_web/clip_editor.css",
       "category": "web",
-      "bytes": 14169,
-      "sha256": "dd815c8cea6cba4c85914effe65182a2c67c7b4e884cb805c34d7b6b4c32f5e6",
+      "bytes": 14282,
+      "sha256": "ac3121f222fd46c3adf0d410723a95104d593197175eab71cb4e8d94d8d351c1",
       "source": "真結局/studio_web/clip_editor.css"
     },
     {
@@ -4903,9 +4903,16 @@
     {
       "file": "web/true_end/studio_web/clip_editor_v2.mjs",
       "category": "web",
-      "bytes": 74550,
-      "sha256": "4944cd4a15a73c8a5c5047d41fc3ed0f316edae8ceaf04460a455e39e727ca98",
+      "bytes": 75079,
+      "sha256": "f7c0a4099ad786469bddc4e0f4af4e9cf8bd167bde28a3919ad418af27780ae6",
       "source": "真結局/studio_web/clip_editor_v2.mjs"
+    },
+    {
+      "file": "web/true_end/studio_web/clip_export_options.mjs",
+      "category": "web",
+      "bytes": 447,
+      "sha256": "7c4fb2d0e537fc1987316b5cbedc6a9483256464b12aa157ba06eeb0d9b2aab4",
+      "source": "真結局/studio_web/clip_export_options.mjs"
     },
     {
       "file": "web/true_end/studio_web/clip_format.mjs",
@@ -4917,15 +4924,15 @@
     {
       "file": "web/true_end/studio_web/clip_player.mjs",
       "category": "web",
-      "bytes": 20168,
-      "sha256": "c5f3ecc2f09d9d6aa8c7932994b9afab59cf10b642b81d8ed46e35bb727fa78d",
+      "bytes": 22655,
+      "sha256": "42192c7965cf54de91110afa906e1b62a955ac042bb769f5429907aa68626684",
       "source": "真結局/studio_web/clip_player.mjs"
     },
     {
       "file": "web/true_end/studio_web/clip_render_v2.mjs",
       "category": "web",
-      "bytes": 87122,
-      "sha256": "3c51a9c2107f8823c640c4c3e30c88db3cf1a6043e68925eda80e8603fe050ef",
+      "bytes": 88676,
+      "sha256": "6a6268c78cb7fa0bae8f5ae0310c45e0902b048eee698af740841a11b29f2394",
       "source": "真結局/studio_web/clip_render_v2.mjs"
     },
     {

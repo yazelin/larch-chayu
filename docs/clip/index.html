@@ -39,6 +39,15 @@
       <a href="https://yazelin-chayu.larch.games">到 Larch 玩《夜後明月》 <span aria-hidden="true">↗</span></a>
     </div>
     <p id="status" role="status" hidden></p>
+    <dialog id="download-options" aria-labelledby="download-title">
+      <h2 id="download-title">下載影片</h2>
+      <p>1080p WebM</p>
+      <label><input type="checkbox" id="end-card">片尾加上遊戲入口（2.5 秒）</label>
+      <form method="dialog">
+        <button value="cancel" autofocus>取消</button>
+        <button value="record" id="start-recording">開始錄製</button>
+      </form>
+    </dialog>
   </main>
 </body>
 </html>

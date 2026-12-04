@@ -204,6 +204,13 @@
 }
 .ce-dialog[open] { display: grid; gap: 8px; }
 .ce-dialog::backdrop { background: #21234380; }
+.ce-export-option {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
 .ce-dialog:has(.ce-help-list) { width: min(560px, calc(100% - 24px)); max-height: calc(100% - 24px); overflow: auto; }
 .ce-dialog h4 { margin: 6px 0 0; color: #41466a; }
 .ce-help-list { margin: 0; padding-left: 1.2em; display: grid; gap: 4px; line-height: 1.55; }

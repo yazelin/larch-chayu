@@ -74,14 +74,34 @@ button {
 button:hover:enabled { background: #4a3a59; }
 button:disabled { opacity: .5; cursor: default; }
 button:focus-visible, a:focus-visible, input:focus-visible { outline: 2px solid #ffe0ad; outline-offset: 4px; }
-#download {
+#download, #start-recording {
   border-color: transparent;
   background: #f0cca7;
   color: #281823;
   font-weight: 600;
   min-width: 112px;
 }
-#download:hover:enabled { background: #ffe1bf; }
+#download:hover:enabled, #start-recording:hover:enabled { background: #ffe1bf; }
+#download-options {
+  width: min(390px, calc(100% - 32px));
+  padding: 20px;
+  border: 1px solid #87738d;
+  border-radius: 12px;
+  color: inherit;
+  background: #2a2235;
+}
+#download-options::backdrop { background: #100d1cb3; }
+#download-options h2 { margin: 0; font-size: 1.25rem; }
+#download-options p { margin: 8px 0; color: #e4cbdc; }
+#download-options label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 44px;
+  cursor: pointer;
+}
+#end-card { accent-color: #efc8a0; }
+#download-options form { display: flex; justify-content: flex-end; gap: 8px; margin-top: 12px; }
 .actions { justify-content: space-between; margin-top: 20px; }
 .actions a { color: #f3d5bc; text-underline-offset: 4px; padding: 8px 0; }
 #status, #load { color: #e4cbdc; }

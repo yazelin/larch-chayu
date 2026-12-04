@@ -1,5 +1,6 @@
 import { CLIP_FPS, CLIP_SLOTS, DEFAULT_CLIP_TITLE, normalize } from './clip_format.mjs';
 import { createClipPlayer } from './clip_player.mjs';
+import { bindEndCardPreference } from './clip_export_options.mjs';
 import { serializeSong, deserializeSong } from './composer_model.mjs';
 import { CLIP_MEDIA, clipReferences, clipUnlockHint, lockedClipCG, projectClip } from './clip_assets.mjs';
 
@@ -272,6 +273,9 @@ export function mountClipEditorV2(host, { storage, collections, songs, albumTrac
   }
   showPane('preview');
   const dialog = element('dialog', '', 'ce-dialog');
+  const exportEndCard = element('input');
+  exportEndCard.type = 'checkbox';
+  bindEndCardPreference(exportEndCard);
   dialog.setAttribute('aria-label', '剪輯台');
   root.append(actions, nav, body, timeline, status, dialog);
   host.append(root);
@@ -631,7 +635,7 @@ export function mountClipEditorV2(host, { storage, collections, songs, albumTrac
       } catch (error) { result.textContent = error.message; }
     }), result);
   }
-  async function publish(updateId) {
+  async function publish(updateId, endCard) {
     if (busy) return;
     player.pause();
     const snapshot = draft;
@@ -656,10 +660,11 @@ export function mountClipEditorV2(host, { storage, collections, songs, albumTrac
           } else status.textContent = '連結已建立，請再存檔。';
         } catch { status.textContent = '連結已建立，請再存檔。'; }
       }
-      const nodes = copyField('分享網址', result.url);
+      const url = endCard == null ? result.url : result.url + '#endCard=' + Number(endCard);
+      const nodes = copyField('分享網址', url);
       if (!embedded) {
         const link = element('a', '打開播放頁', 'ce-button');
-        Object.assign(link, { href: result.url, target: '_blank', rel: 'noopener noreferrer' });
+        Object.assign(link, { href: url, target: '_blank', rel: 'noopener noreferrer' });
         nodes.push(link);
       }
       if (!disposed) showDialog('分享成功', ...nodes);
@@ -667,18 +672,21 @@ export function mountClipEditorV2(host, { storage, collections, songs, albumTrac
       if (!disposed) showDialog('分享未完成', element('p', error.message));
     } finally { busy = false; }
   }
-  function openShare() {
+  function openShare(endCard) {
     if (shareId) showDialog('分享作品',
-      button('更新原網址', () => void publish(shareId)), button('另開網址', () => void publish()));
+      button('更新原網址', () => void publish(shareId, endCard)), button('另開網址', () => void publish(undefined, endCard)));
     else showDialog('分享作品', element('p', '知道網址的人可以播放並下載影片。'),
-      button('建立網址', () => void publish()));
+      button('建立網址', () => void publish(undefined, endCard)));
   }
   function copyManifest() {
     showDialog('剪輯清單', ...copyField('剪輯清單', JSON.stringify(projection.clip, null, 2)));
   }
   function openExport() {
+    const endCardLabel = element('label', '', 'ce-export-option');
+    endCardLabel.append(exportEndCard, '片尾加上遊戲入口（2.5 秒）');
     showDialog('匯出影片', element('p', '從分享播放頁下載 WebM，或複製清單逐格輸出 MP4。'),
-      button('前往分享下載', openShare), button('複製剪輯清單', copyManifest));
+      endCardLabel,
+      button('前往分享下載', () => openShare(exportEndCard.checked)), button('複製剪輯清單', copyManifest));
   }
   function addCard(type) {
     const index = draft.layers.length;
@@ -1436,7 +1444,7 @@ export function mountClipEditorV2(host, { storage, collections, songs, albumTrac
       clip.height = clip.width === 1920 ? 1080 : 1920;
     });
   });
-  const share = button('分享', openShare);
+  const share = button('分享', () => openShare());
   const manifest = button('複製剪輯清單', copyManifest);
   const works = menu('作品', button('新作品', openNewWork), button('作品清單', () => void openSlots(false)),
     button('開啟剪輯清單', openImport), canvasFormat, share, manifest,

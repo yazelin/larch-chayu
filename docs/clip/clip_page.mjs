@@ -1,6 +1,7 @@
 import { CLIP_MEDIA, clipMediaFilename } from './modules/studio_web/clip_assets.mjs';
 import { CLIP_FPS } from './modules/studio_web/clip_format.mjs';
 import { createClipPlayer } from './modules/studio_web/clip_player.mjs';
+import { bindEndCardPreference } from './modules/studio_web/clip_export_options.mjs';
 import { deserializeSong } from './modules/studio_web/composer_model.mjs';
 import { STUDIO_PUZZLE_CGS } from './modules/studio_web/studio_puzzle_cgs.mjs';
 import { CLIP_ART } from './clip_art.mjs';
@@ -30,6 +31,11 @@ const play = get('play');
 const slider = get('time');
 const fullscreen = get('fullscreen');
 const download = get('download');
+const downloadOptions = get('download-options');
+const endCard = get('end-card');
+const handedOff = /^#endCard=([01])$/.exec(location.hash);
+const saveEndCardPreference = bindEndCardPreference(endCard, handedOff ? handedOff[1] === '1' : undefined);
+if (handedOff) history.replaceState(history.state, '', location.pathname + location.search);
 const position = get('position');
 const progress = get('record-progress');
 const canvas = frame.querySelector('canvas');
@@ -169,10 +175,17 @@ const afterPaint = () => new Promise(resolve => requestAnimationFrame(() => requ
 const recorderVideoDelay = /\b(?:Chrome|Chromium|HeadlessChrome)\//.test(navigator.userAgent) ? .045 : 0;
 download.addEventListener('click', () => {
   if (recording) finishRecording(recording, '已停止錄製。');
-  else void record();
+  else downloadOptions.showModal();
+});
+downloadOptions.querySelector('form').addEventListener('submit', event => {
+  if (event.submitter?.value !== 'record') return;
+  event.preventDefault();
+  downloadOptions.close();
+  saveEndCardPreference();
+  void record(endCard.checked);
 });
 
-async function record() {
+async function record(appendEndCard) {
   const codec = typeof MediaRecorder === 'function' && mimeTypes.find(type => MediaRecorder.isTypeSupported(type));
   if (!codec || !canvas.captureStream || !(window.AudioContext || window.webkitAudioContext)) {
     say('這個瀏覽器無法錄製 WebM。請用支援 WebM 錄製的瀏覽器開啟。');
@@ -190,7 +203,7 @@ async function record() {
     const surface = document.createElement('canvas');
     const size = clip.v === 2 ? clip : { width: 1920, height: 1080 };
     const exporter = createClipPlayer({ canvas: surface, width: size.width, height: size.height,
-      ...downloadSource.options, monitor: false });
+      ...downloadSource.options, monitor: false, appendEndCard });
     session.player = exporter;
     exporter.setClip(downloadSource.clip, downloadSource.audio, downloadSource.resolveTrack);
     const output = exporter.output;
