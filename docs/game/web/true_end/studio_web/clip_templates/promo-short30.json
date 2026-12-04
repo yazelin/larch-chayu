@@ -1,0 +1,848 @@
+{
+  "v": 2,
+  "title": "宣傳片・30 秒直式",
+  "width": 1080,
+  "height": 1920,
+  "shots": [
+    {
+      "frames": 95,
+      "src": "promo:phone-notice.v1",
+      "camera": {
+        "from": {
+          "x": 0.1953125,
+          "y": 0,
+          "w": 0.375,
+          "h": 1
+        },
+        "to": {
+          "x": 0.234375,
+          "y": 0.05859375,
+          "w": 0.32552083333333326,
+          "h": 0.8680555555555554
+        },
+        "ease": "inOut",
+        "travel": 0.85
+      },
+      "transition": null
+    },
+    {
+      "frames": 75,
+      "src": "promo:intro-chen.v1",
+      "camera": {
+        "from": {
+          "x": 0.19661458333333337,
+          "y": 0,
+          "w": 0.375,
+          "h": 1
+        },
+        "to": {
+          "x": 0.20963541666666663,
+          "y": 0.013671875,
+          "w": 0.35481770833333326,
+          "h": 0.9461805555555554
+        },
+        "ease": "linear",
+        "travel": 0.85
+      },
+      "transition": {
+        "type": "whiteFlash",
+        "frames": 9,
+        "color": "#ffe4ee",
+        "profile": "s3"
+      }
+    },
+    {
+      "frames": 74,
+      "src": "promo:intro-ming.v1",
+      "camera": {
+        "from": {
+          "x": 0.173828125,
+          "y": 0,
+          "w": 0.375,
+          "h": 1
+        },
+        "to": {
+          "x": 0.185546875,
+          "y": 0.013671875,
+          "w": 0.35481770833333326,
+          "h": 0.9461805555555554
+        },
+        "ease": "inOut",
+        "travel": 0.85
+      },
+      "transition": {
+        "type": "lightDissolve",
+        "frames": 10,
+        "color": "#ffe4ee",
+        "profile": "s3"
+      }
+    },
+    {
+      "frames": 93,
+      "src": "promo:intro-shi.v1",
+      "camera": {
+        "from": {
+          "x": 0.09244791666666669,
+          "y": 0,
+          "w": 0.375,
+          "h": 1
+        },
+        "to": {
+          "x": 0.10286458333333331,
+          "y": 0.013671875,
+          "w": 0.35481770833333326,
+          "h": 0.9461805555555554
+        },
+        "ease": "inOut",
+        "travel": 0.85
+      },
+      "transition": {
+        "type": "lightDissolve",
+        "frames": 10,
+        "color": "#ffe4ee",
+        "profile": "s3"
+      }
+    },
+    {
+      "frames": 56,
+      "src": "promo:sword.v2",
+      "camera": {
+        "from": {
+          "x": 0.17942583732057416,
+          "y": 0,
+          "w": 0.31638755980861244,
+          "h": 0.999409611524383
+        },
+        "to": {
+          "x": 0.19736842105263158,
+          "y": 0.02763018065887354,
+          "w": 0.2900717703349282,
+          "h": 0.9162829141575155
+        },
+        "ease": "out",
+        "travel": 0.85
+      },
+      "transition": {
+        "type": "whiteFlash",
+        "frames": 9,
+        "color": "#ffe4ee",
+        "profile": "s3"
+      }
+    },
+    {
+      "frames": 56,
+      "src": "promo:ming-laptop.v5",
+      "camera": {
+        "from": {
+          "x": 0.4126794258373206,
+          "y": 0,
+          "w": 0.31638755980861244,
+          "h": 0.999409611524383
+        },
+        "to": {
+          "x": 0.41866028708133973,
+          "y": 0.02125398512221042,
+          "w": 0.3020334928229665,
+          "h": 0.9540677765970007
+        },
+        "ease": "inOut",
+        "travel": 0.85
+      },
+      "transition": {
+        "type": "lightDissolve",
+        "frames": 6,
+        "color": "#ffe4ee",
+        "profile": "s3"
+      }
+    },
+    {
+      "frames": 56,
+      "src": "promo:shi-listening.v2",
+      "camera": {
+        "from": {
+          "x": 0.01953125,
+          "y": 0,
+          "w": 0.375,
+          "h": 1
+        },
+        "to": {
+          "x": 0.03515625,
+          "y": 0.017578125,
+          "w": 0.3515625,
+          "h": 0.9375
+        },
+        "ease": "out",
+        "travel": 0.85
+      },
+      "transition": {
+        "type": "lightDissolve",
+        "frames": 6,
+        "color": "#ffe4ee",
+        "profile": "s3"
+      }
+    },
+    {
+      "frames": 93,
+      "src": "promo:chat-background.v1",
+      "camera": null,
+      "fill": "pinkMat",
+      "transition": {
+        "type": "whiteFlash",
+        "frames": 9,
+        "color": "#ffe4ee",
+        "profile": "s3"
+      }
+    },
+    {
+      "frames": 148,
+      "src": "promo:crew-window.v1",
+      "camera": null,
+      "fill": "softWindow",
+      "transition": {
+        "type": "whiteFlash",
+        "frames": 9,
+        "color": "#ffe4ee",
+        "profile": "s3"
+      }
+    },
+    {
+      "frames": 154,
+      "src": "promo:short-end-sky.v1",
+      "camera": {
+        "from": {
+          "x": 0.014564814814814815,
+          "y": 0.0273046875,
+          "w": 0.9708703703703704,
+          "h": 0.9708703703703704
+        },
+        "to": {
+          "x": 0,
+          "y": 0,
+          "w": 1,
+          "h": 1
+        },
+        "ease": "inOut"
+      },
+      "transition": {
+        "type": "whiteFlash",
+        "frames": 9,
+        "color": "#ffe4ee",
+        "profile": "s3"
+      }
+    }
+  ],
+  "layers": [
+    {
+      "type": "notification",
+      "start": 12,
+      "end": 95,
+      "z": 2,
+      "rect": {
+        "x": 0.22699999999999998,
+        "y": 0.17299999999999996,
+        "w": 0.32800000000000007,
+        "h": 0.195
+      },
+      "size": 0.5,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": {
+        "frames": 9,
+        "ease": "out",
+        "opacity": 0,
+        "x": 0,
+        "y": -0.012,
+        "scale": 1,
+        "rotate": 0
+      },
+      "exit": null,
+      "text": "試用 30 天｜查看本屆題目 ›",
+      "reveal": 0,
+      "color": null,
+      "anchor": "shot",
+      "stableText": true,
+      "style": "s3",
+      "heading": "創作者挑戰・開跑！",
+      "label": "創作者挑戰"
+    },
+    {
+      "type": "nameplate",
+      "start": 97,
+      "end": 170,
+      "z": 2,
+      "rect": null,
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "住在平板裡｜最愛說「妳選」",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "style": "s3",
+      "role": "chen",
+      "subtitle": "美術　24 歲",
+      "variant": "solo"
+    },
+    {
+      "type": "nameplate",
+      "start": 172,
+      "end": 244,
+      "z": 2,
+      "rect": null,
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "住在筆電裡｜先講結論，再報數字",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "style": "s3",
+      "role": "ming",
+      "subtitle": "程式　26 歲",
+      "variant": "solo"
+    },
+    {
+      "type": "nameplate",
+      "start": 246,
+      "end": 337,
+      "z": 2,
+      "rect": null,
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "住在手機裡｜話最多、最愛起鬨",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "style": "s3",
+      "role": "shi",
+      "subtitle": "音樂　21 歲",
+      "variant": "solo"
+    },
+    {
+      "type": "heartGlow",
+      "start": 337,
+      "end": 393,
+      "z": -2,
+      "rect": {
+        "x": 0.6,
+        "y": 0.46,
+        "w": 0.31,
+        "h": 0.18
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": {
+        "frames": 8,
+        "ease": "out",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "",
+      "reveal": 0,
+      "color": null
+    },
+    {
+      "type": "pill",
+      "start": 341,
+      "end": 393,
+      "z": 2,
+      "rect": {
+        "x": 0.19,
+        "y": 0.704,
+        "w": 0.47,
+        "h": 0.071
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": {
+        "frames": 6,
+        "ease": "out",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 0.92,
+        "rotate": 0
+      },
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "晨，伸出了手",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "role": "chen"
+    },
+    {
+      "type": "heartGlow",
+      "start": 393,
+      "end": 449,
+      "z": -2,
+      "rect": {
+        "x": 0.045,
+        "y": 0.09,
+        "w": 0.28,
+        "h": 0.16
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": {
+        "frames": 8,
+        "ease": "out",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "",
+      "reveal": 0,
+      "color": null
+    },
+    {
+      "type": "pill",
+      "start": 397,
+      "end": 449,
+      "z": 2,
+      "rect": {
+        "x": 0.19,
+        "y": 0.704,
+        "w": 0.47,
+        "h": 0.071
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": {
+        "frames": 6,
+        "ease": "out",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 0.92,
+        "rotate": 0
+      },
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "明，伸出了手",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "role": "ming"
+    },
+    {
+      "type": "heartGlow",
+      "start": 449,
+      "end": 505,
+      "z": -2,
+      "rect": {
+        "x": 0.57,
+        "y": 0.75,
+        "w": 0.34,
+        "h": 0.17
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": {
+        "frames": 8,
+        "ease": "out",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "",
+      "reveal": 0,
+      "color": null
+    },
+    {
+      "type": "pill",
+      "start": 453,
+      "end": 505,
+      "z": 2,
+      "rect": {
+        "x": 0.19,
+        "y": 0.704,
+        "w": 0.47,
+        "h": 0.071
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": {
+        "frames": 6,
+        "ease": "out",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 0.92,
+        "rotate": 0
+      },
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "詩，伸出了手",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "role": "shi"
+    },
+    {
+      "type": "particles",
+      "start": 0,
+      "end": 505,
+      "z": -1,
+      "rect": {
+        "x": 0,
+        "y": 0,
+        "w": 1,
+        "h": 1
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": null,
+      "text": "",
+      "reveal": 0,
+      "color": null,
+      "avoid": [
+        {
+          "x": 0.23,
+          "y": 0.16,
+          "w": 0.6,
+          "h": 0.57
+        }
+      ],
+      "glyph": "heart",
+      "count": 14,
+      "seed": 1
+    },
+    {
+      "type": "video",
+      "start": 505,
+      "end": 516,
+      "z": 0,
+      "rect": null,
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": null,
+      "text": "",
+      "reveal": 0,
+      "color": null,
+      "anchor": "shot",
+      "style": "s3",
+      "src": "promo:chat-h06.v1",
+      "crop": {
+        "x": 0.19895833333333335,
+        "y": 0.20833333333333331,
+        "w": 0.5989583333333334,
+        "h": 0.5648148148148148
+      },
+      "in": 110,
+      "out": 121,
+      "border": null
+    },
+    {
+      "type": "video",
+      "start": 516,
+      "end": 538,
+      "z": 0,
+      "rect": null,
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": null,
+      "text": "",
+      "reveal": 0,
+      "color": null,
+      "anchor": "shot",
+      "style": "s3",
+      "src": "promo:chat-h06.v1",
+      "crop": {
+        "x": 0.19895833333333335,
+        "y": 0.20833333333333331,
+        "w": 0.5989583333333334,
+        "h": 0.5648148148148148
+      },
+      "in": 131,
+      "out": 153,
+      "border": null
+    },
+    {
+      "type": "video",
+      "start": 538,
+      "end": 558,
+      "z": 0,
+      "rect": null,
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": null,
+      "text": "",
+      "reveal": 0,
+      "color": null,
+      "anchor": "shot",
+      "style": "s3",
+      "src": "promo:chat-h06.v1",
+      "crop": {
+        "x": 0.19895833333333335,
+        "y": 0.20833333333333331,
+        "w": 0.5989583333333334,
+        "h": 0.5648148148148148
+      },
+      "in": 174,
+      "out": 194,
+      "border": null
+    },
+    {
+      "type": "video",
+      "start": 558,
+      "end": 598,
+      "z": 0,
+      "rect": null,
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": null,
+      "text": "",
+      "reveal": 0,
+      "color": null,
+      "anchor": "shot",
+      "style": "s3",
+      "src": "promo:chat-h06.v1",
+      "crop": {
+        "x": 0.19895833333333335,
+        "y": 0.20833333333333331,
+        "w": 0.5989583333333334,
+        "h": 0.5648148148148148
+      },
+      "in": 222,
+      "out": 262,
+      "border": null
+    },
+    {
+      "type": "text",
+      "start": 505,
+      "end": 596,
+      "z": 2,
+      "rect": {
+        "x": 0.09,
+        "y": 0.573,
+        "w": 0.67,
+        "h": 0.09
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": {
+        "frames": 8,
+        "ease": "out",
+        "opacity": 0,
+        "x": 0,
+        "y": 0.012,
+        "scale": 1,
+        "rotate": 0
+      },
+      "exit": null,
+      "text": "跟 AI 們聊天",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "style": "tagline",
+      "subtitle": ""
+    },
+    {
+      "type": "text",
+      "start": 616,
+      "end": 742,
+      "z": 2,
+      "rect": {
+        "x": 0.057,
+        "y": 0.6659999999999999,
+        "w": 0.74,
+        "h": 0.09
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": {
+        "frames": 8,
+        "ease": "out",
+        "opacity": 0,
+        "x": 0,
+        "y": 0.012,
+        "scale": 1,
+        "rotate": 0
+      },
+      "exit": {
+        "frames": 6,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "30 天後，妳想把誰留下來？",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "style": "s3",
+      "subtitle": ""
+    },
+    {
+      "type": "title",
+      "start": 746,
+      "end": 900,
+      "z": 2,
+      "rect": null,
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": null,
+      "text": "我和三個 AI 的試戀期，倒數 30 天？！",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "style": "s3",
+      "subtitle": "",
+      "cta": "現在到 Larch 遊玩",
+      "link": "larch",
+      "src": "promo:short-logo.v1"
+    },
+    {
+      "type": "notification",
+      "start": 95,
+      "end": 100,
+      "z": 2,
+      "rect": {
+        "x": 0.0085,
+        "y": 0.1563,
+        "w": 0.833,
+        "h": 0.195
+      },
+      "size": 1,
+      "opacity": 1,
+      "rotate": 0,
+      "enter": null,
+      "exit": {
+        "frames": 5,
+        "ease": "linear",
+        "opacity": 0,
+        "x": 0,
+        "y": 0,
+        "scale": 1,
+        "rotate": 0
+      },
+      "text": "試用 30 天｜查看本屆題目 ›",
+      "reveal": 0,
+      "color": null,
+      "stableText": true,
+      "style": "s3",
+      "heading": "創作者挑戰・開跑！",
+      "label": "創作者挑戰"
+    }
+  ],
+  "music": {
+    "kind": "file",
+    "src": "promo:reference-audio.v1",
+    "start": 0,
+    "end": 894,
+    "from": 2241,
+    "fadeIn": 1,
+    "fadeOut": 93,
+    "fadeInMs": 40,
+    "curve": "quadratic"
+  }
+}

@@ -2698,8 +2698,8 @@ function openMingApp(state, id, options) {
 async function renderClipEditor(root) {
   root.classList.add('ming-clip-host');
   const player = await playerId();
-  const [{ mountClipEditor }, { createComposerStore }, images, drawings, cgs, songs] = await Promise.all([
-    import('./clip_editor.mjs'), import('./composer_store.mjs'), savedWorks('image'), savedWorks('drawing'),
+  const [{ mountClipEditor }, { mountClipEditorV2 }, { editorStyles }, { CLIP_MEDIA, clipReferences, clipPublicRoot, clipMediaFilename }, { createComposerStore }, images, drawings, cgs, songs] = await Promise.all([
+    import('./clip_editor.mjs'), import('./clip_editor_v2.mjs'), import('./clip_editor_styles.mjs'), import('./clip_assets.mjs'), import('./composer_store.mjs'), savedWorks('image'), savedWorks('drawing'),
     unlockedPuzzleCGs(), savedWorks('song')
   ]);
   const albumIds = await albumUnlocks(false).catch(() => new Set());   // 只讀：解鎖紀錄由唱片架記
@@ -2723,14 +2723,44 @@ async function renderClipEditor(root) {
   };
   const workItem = work => ({ title: work.title || '未命名畫作', url: source(work),
     ref: { kind: 'work', id: work.workId || work.id } });
-  const editor = mountClipEditor(root, {
+  const previewAll = mockMode && query.get('unlock') === 'all';
+  let seenValue, seen;
+  const canSeeCG = id => {
+    if (previewAll) return true;
+    const value = larchVariables.hudSeen ?? query.get('hudSeen');
+    if (value !== seenValue) {
+      seenValue = value;
+      seen = seenStoryCGs();
+    }
+    return seen?.has(id) ?? false;
+  };
+  const promoSource = key => {
+    const asset = Object.hasOwn(CLIP_MEDIA, key) && CLIP_MEDIA[key];
+    return asset && (asset.spoiler === 'public' || canSeeCG(asset.spoiler))
+      ? clipPublicRoot(location) + 'media/' + clipMediaFilename(asset) : '';
+  };
+  const promoAssets = Object.entries(CLIP_MEDIA)
+    .map(([key, asset]) => ({ ...asset, key, url: promoSource(key) }))
+    .filter(asset => asset.url);
+  const mediaOptions = {
+    videoAssets: promoAssets.filter(asset => asset.kind === 'video'),
+    extraAudio: promoAssets.filter(asset => asset.kind === 'audio'),
+    extraImages: promoAssets.filter(asset => asset.kind === 'image').map(asset => ({
+      ...asset, ref: { kind: 'promo', id: asset.key.slice(6) }
+    }))
+  };
+  const editorOptions = {
     storage: StudioDB,
+    ...mediaOptions,
+    canSeeCG,
+    promoSource,
     collections: [
       ['晨的畫', [...images.filter(chenImage).map(workItem), ...galleryArt().map(work => ({
         title: work.title, url: work.src, ref: { kind: 'art', id: work.puzzleId }
       }))].filter(item => item.ref.id && item.url)],
       ['我畫的', drawings.filter(work => work.kind === 'drawing').map(workItem).filter(item => item.ref.id && item.url)],
-      ['看過的 CG', cgs.map(cg => ({ title: cg.title, url: cg.src, ref: { kind: 'cg', id: cg.id.slice(3) } }))]
+      ['看過的 CG', cgs.filter(cg => canSeeCG(cg.id.slice(3)))
+        .map(cg => ({ title: cg.title, url: cg.src, ref: { kind: 'cg', id: cg.id.slice(3) } }))]
     ],
     songs: songs.filter(work => work.kind === 'song').map(work => ({
       id: work.workId || work.id, title: work.title || '詩的歌', url: source(work)
@@ -2741,8 +2771,10 @@ async function renderClipEditor(root) {
       ? apiBase() + '/work?id=' + encodeURIComponent(id) + '&player=' + encodeURIComponent(player) : '',
     keepWorks: mockMode ? null : async (slot, clip) => {
       const ids = [...new Set([
-        ...clip.slides.filter(slide => slide.src.kind === 'work').map(slide => slide.src.id),
-        ...(clip.music.kind === 'work' ? [clip.music.id] : [])
+        ...(clip.v === 2
+          ? clipReferences(clip).map(([ref]) => ref).filter(ref => ref.startsWith('work:')).map(ref => ref.slice(5))
+          : [...clip.slides.filter(slide => slide.src.kind === 'work').map(slide => slide.src.id),
+            ...(clip.music.kind === 'work' ? [clip.music.id] : [])])
       ].filter(id => /^(img|song|draw)-[\w-]{1,120}$/.test(id)))];
       const response = await fetch(apiBase() + '/clip/assets', {
         method: 'POST', headers: { 'Content-Type': 'application/json' },
@@ -2764,11 +2796,32 @@ async function renderClipEditor(root) {
       return result;
     },
     onSound: playing => studioBgm?.hold('clip-editor', playing)
-  });
+  };
+  const shell = el('div', 'ce-editor-shell');
+  const style = el('style', '', editorStyles);
+  const tabs = el('div', 'ce-editor-versions');
+  const panes = [el('div', 'ce-editor-pane'), el('div', 'ce-editor-pane')];
+  const editors = [];
+  let active = 0;
+  const switches = ['剪輯台', '舊版作品'].map((label, index) => button(label, () => select(index), 'ce-button'));
+  function select(index) {
+    editors[active]?.stop();
+    active = index;
+    panes.forEach((pane, i) => { pane.hidden = i !== index; });
+    tabs.hidden = index === 0;
+    switches.forEach((item, i) => item.setAttribute('aria-pressed', i === index));
+    editors[index] ??= index === 0
+      ? mountClipEditorV2(panes[index], { ...editorOptions, openLegacy: () => select(1) })
+      : mountClipEditor(panes[index], editorOptions);
+  }
+  tabs.append(...switches);
+  shell.append(style, tabs, ...panes);
+  root.append(shell);
+  select(0);
   root.clipEditor = {
-    stop: editor.stop,
+    stop() { editors[active]?.stop(); },
     dispose() {
-      editor.dispose();
+      editors.forEach(editor => editor.dispose());
       urls.forEach(url => URL.revokeObjectURL(url));
     }
   };

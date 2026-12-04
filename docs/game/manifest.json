@@ -1,15 +1,15 @@
 {
   "version": 1,
   "pagesBase": "https://yazelin.github.io/larch-chayu/game/",
-  "totalFiles": 996,
-  "totalBytes": 96498940,
+  "totalFiles": 1009,
+  "totalBytes": 97201659,
   "bytesByCategory": {
     "bgm": 25662250,
     "cg": 3081222,
     "img": 203466,
     "minigames": 11052318,
     "mv": 15206421,
-    "web": 41293263
+    "web": 41995982
   },
   "largestFile": {
     "file": "mv/media/boring_v2.mp3",
@@ -18,7 +18,7 @@
     "sha256": "d6e99b0176da8186897b6b8a7d37cd99f72a8c677907bcbe9413cac56bcf7059",
     "source": "新版/mv/media/boring_v2.mp3"
   },
-  "webDependencyFiles": 996,
+  "webDependencyFiles": 1009,
   "cgNameMap": [
     {
       "file": "cg/ch1/ch1_cg_079.webp",
@@ -4866,6 +4866,20 @@
       "source": "真結局/studio_web/band_engine.mjs"
     },
     {
+      "file": "web/true_end/studio_web/clip_assets.mjs",
+      "category": "web",
+      "bytes": 9440,
+      "sha256": "d1e5fc06a0d9fc0dc7484ba90af3a54866386b351a639ec472d389809c806fe0",
+      "source": "真結局/studio_web/clip_assets.mjs"
+    },
+    {
+      "file": "web/true_end/studio_web/clip_cast.mjs",
+      "category": "web",
+      "bytes": 516,
+      "sha256": "e54b7b0da453cb3a1d5f4ccede908e4551a3d767e5a5131f49ec5400a09296ec",
+      "source": "真結局/studio_web/clip_cast.mjs"
+    },
+    {
       "file": "web/true_end/studio_web/clip_editor.css",
       "category": "web",
       "bytes": 14169,
@@ -4880,18 +4894,53 @@
       "source": "真結局/studio_web/clip_editor.mjs"
     },
     {
+      "file": "web/true_end/studio_web/clip_editor_styles.mjs",
+      "category": "web",
+      "bytes": 17699,
+      "sha256": "7a48ba7588eb3a28fa5a48f55dfec62cea803274baa7ccd8c2fe38fc781d004c",
+      "source": "真結局/studio_web/clip_editor_styles.mjs"
+    },
+    {
+      "file": "web/true_end/studio_web/clip_editor_v2.mjs",
+      "category": "web",
+      "bytes": 74550,
+      "sha256": "4944cd4a15a73c8a5c5047d41fc3ed0f316edae8ceaf04460a455e39e727ca98",
+      "source": "真結局/studio_web/clip_editor_v2.mjs"
+    },
+    {
       "file": "web/true_end/studio_web/clip_format.mjs",
       "category": "web",
-      "bytes": 4787,
-      "sha256": "4c217564f2af5ce966c1492265648102492309967b4cb857f3a4d0bfe73fa2f5",
+      "bytes": 19514,
+      "sha256": "dc2ef312bc3e8bdb3d08d17b8c64d9bc3965bf0199a36f0d03286271e8aee640",
       "source": "真結局/studio_web/clip_format.mjs"
     },
     {
       "file": "web/true_end/studio_web/clip_player.mjs",
       "category": "web",
-      "bytes": 11877,
-      "sha256": "efddb346bcfd811843597cf9ec0ce2eab4a9f20a129416cc945572230eae6073",
+      "bytes": 20168,
+      "sha256": "c5f3ecc2f09d9d6aa8c7932994b9afab59cf10b642b81d8ed46e35bb727fa78d",
       "source": "真結局/studio_web/clip_player.mjs"
+    },
+    {
+      "file": "web/true_end/studio_web/clip_render_v2.mjs",
+      "category": "web",
+      "bytes": 87122,
+      "sha256": "3c51a9c2107f8823c640c4c3e30c88db3cf1a6043e68925eda80e8603fe050ef",
+      "source": "真結局/studio_web/clip_render_v2.mjs"
+    },
+    {
+      "file": "web/true_end/studio_web/clip_templates/promo-short30.json",
+      "category": "web",
+      "bytes": 16896,
+      "sha256": "078fd74d0b7c251ff969a088e832f5e10decf48832e7cb02247c50882b51e8d5",
+      "source": "真結局/studio_web/clip_templates/promo-short30.json"
+    },
+    {
+      "file": "web/true_end/studio_web/clip_templates/promo-trailer.json",
+      "category": "web",
+      "bytes": 103350,
+      "sha256": "b3ef14166a38ed16fda4e82b4b0f7af92fe55299d4f5d15b20d19f954cbf986a",
+      "source": "真結局/studio_web/clip_templates/promo-trailer.json"
     },
     {
       "file": "web/true_end/studio_web/composer_engine.mjs",
@@ -4957,10 +5006,52 @@
       "source": "真結局/studio_web/fonts/OFL.txt"
     },
     {
+      "file": "web/true_end/studio_web/fonts/clip-s3/OFL.txt",
+      "category": "web",
+      "bytes": 4439,
+      "sha256": "ad4d84e0dd22b48673d09402249b59a42d9568e05101f31ace89386353eb09a5",
+      "source": "真結局/studio_web/fonts/clip-s3/OFL.txt"
+    },
+    {
+      "file": "web/true_end/studio_web/fonts/clip-s3/paper-latin.woff2",
+      "category": "web",
+      "bytes": 1352,
+      "sha256": "f7d553fc9b44a24e3da296bfe6428f91e2183dbb2258d48d8f1748dc0a42dfd8",
+      "source": "真結局/studio_web/fonts/clip-s3/paper-latin.woff2"
+    },
+    {
+      "file": "web/true_end/studio_web/fonts/clip-s3/paper-sans.woff2",
+      "category": "web",
+      "bytes": 9220,
+      "sha256": "b56f73ce6506ab12f23dbf1c9fcfe956366ae2267a15fc74bd78500f352a05d2",
+      "source": "真結局/studio_web/fonts/clip-s3/paper-sans.woff2"
+    },
+    {
+      "file": "web/true_end/studio_web/fonts/clip-s3/paper-script.woff2",
+      "category": "web",
+      "bytes": 6564,
+      "sha256": "66d01fb6e86ef5a580d6102cadd993ef5b95290e6ffec497e6e1895b32c8ba46",
+      "source": "真結局/studio_web/fonts/clip-s3/paper-script.woff2"
+    },
+    {
+      "file": "web/true_end/studio_web/fonts/clip-s3/paper-serif-600.woff2",
+      "category": "web",
+      "bytes": 161600,
+      "sha256": "fd777631fbb61adc190fa3cb1c4d58dd6246536c03ba47966596490814da0121",
+      "source": "真結局/studio_web/fonts/clip-s3/paper-serif-600.woff2"
+    },
+    {
+      "file": "web/true_end/studio_web/fonts/clip-s3/paper-serif-700.woff2",
+      "category": "web",
+      "bytes": 163644,
+      "sha256": "98e4f490f3851a497c673e33efbca790cff3270a71675e2dd64a7924dd77e0be",
+      "source": "真結局/studio_web/fonts/clip-s3/paper-serif-700.woff2"
+    },
+    {
       "file": "web/true_end/studio_web/fonts/iansui-studio.woff2",
       "category": "web",
-      "bytes": 457720,
-      "sha256": "0e5e87eedf9296d44883f2d2f66c8829c180baaa35a8c1754321cfa684f5a733",
+      "bytes": 478544,
+      "sha256": "f63d25fad383cf5e6fa34db0b4197697b97ff1b481654e88b4efcc36639ea534",
       "source": "真結局/studio_web/fonts/iansui-studio.woff2"
     },
     {
@@ -6569,8 +6660,8 @@
     {
       "file": "web/true_end/studio_web/studio_features.mjs",
       "category": "web",
-      "bytes": 212865,
-      "sha256": "22e7545f19c8814ab3987ca52d42a8e81b715a388995de2753c614c93b95e5c8",
+      "bytes": 215350,
+      "sha256": "d3d9cd34a07f45f6c6299ff5c4ed8f7a6b3f9be6434c60dea03ffdd26828041f",
       "source": "真結局/studio_web/studio_features.mjs"
     },
     {

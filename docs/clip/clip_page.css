@@ -46,6 +46,7 @@ canvas {
   aspect-ratio: 16 / 9;
   background: #100d19;
 }
+.portrait canvas { aspect-ratio: 9 / 16; max-width: min(100%, 42vh); height: auto; margin-inline: auto; }
 .transport, .actions, #export {
   display: flex;
   flex-wrap: wrap;
@@ -101,7 +102,8 @@ progress { width: min(30vw, 160px); accent-color: #efc8a0; }
 }
 @media (max-width: 540px) {
   main { width: calc(100% - 32px); }
-  .transport, .actions, #export { gap: 8px; }
+  .portrait canvas { aspect-ratio: 9 / 16; max-width: min(100%, 42vh); height: auto; margin-inline: auto; }
+.transport, .actions, #export { gap: 8px; }
   .transport { padding: 8px; }
   .transport button { padding: 0 8px; }
   output { font-size: .8rem; }
